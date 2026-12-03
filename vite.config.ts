@@ -15,6 +15,7 @@ export default defineConfig({
         index: 'index.html',
         developer: 'developer/index.html',
         building: 'building/index.html',
+        notFound: '404.html',
       },
     },
   },

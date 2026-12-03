@@ -125,6 +125,7 @@ p { margin: 0; }
 .external:hover { color: var(--secondary); text-decoration: underline; text-underline-offset: 4px; }
 .arrow { color: var(--muted); }
 .github { margin-top: 37px; }
+.home-link { margin-top: 37px; }
 
 .projects { list-style: none; margin: 0; padding: 0; }
 .project + .project { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); }

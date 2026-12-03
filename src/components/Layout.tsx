@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import type { Slug } from '../routes';
+import type { Page, Slug } from '../routes';
 import { AddressHeading } from './AddressHeading';
 import { Navigation } from './Navigation';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 type LayoutProps = {
-  page: Slug;
+  page: Page;
   onNavigate: (to: Slug) => void;
   /** Gently reveal the content; off for the initial prerendered page. */
   reveal: boolean;

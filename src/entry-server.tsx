@@ -1,15 +1,15 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { App } from './App';
-import type { Slug } from './routes';
+import type { Page } from './routes';
 
-export { routes } from './routes';
+export { NOT_FOUND, routes } from './routes';
 export { site } from './site';
 
-export function render(slug: Slug) {
+export function render(page: Page) {
   return renderToString(
     <StrictMode>
-      <App initialSlug={slug} />
+      <App initialPage={page} />
     </StrictMode>,
   );
 }

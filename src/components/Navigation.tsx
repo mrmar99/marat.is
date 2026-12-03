@@ -1,26 +1,20 @@
-import type { MouseEvent } from 'react';
-import { hrefFor, slugs, type Slug } from '../routes';
+import { slugs, type Page, type Slug } from '../routes';
+import { SectionLink } from './SectionLink';
 
-export function Navigation({ current, onNavigate }: { current: Slug; onNavigate: (to: Slug) => void }) {
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>, slug: Slug) => {
-    // Leave new-tab, new-window and download clicks to the browser.
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    onNavigate(slug);
-  };
-
+export function Navigation({ current, onNavigate }: { current: Page; onNavigate: (to: Slug) => void }) {
   return (
     <nav className="nav" aria-label="Sections">
       {slugs.map((slug) => (
-        <a
+        <SectionLink
           key={slug}
-          href={hrefFor(slug)}
+          to={slug}
+          from={current}
+          onNavigate={onNavigate}
           data-nav={slug}
           aria-current={slug === current ? 'page' : undefined}
-          onClick={(event) => handleClick(event, slug)}
         >
           {slug}
-        </a>
+        </SectionLink>
       ))}
     </nav>
   );

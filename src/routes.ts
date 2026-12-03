@@ -18,13 +18,21 @@ export function isSlug(value: string): value is Slug {
   return (slugs as readonly string[]).includes(value);
 }
 
-/** The section a URL path points at; unknown paths fall back to the first section. */
-export function slugFromPath(pathname: string): Slug {
-  const segments = pathname.split('/').filter(Boolean).reverse();
-  return segments.find(isSlug) ?? slugs[0];
+/** The 404 page: "marat.is/confused". Shown for any unknown address, never listed in the menu. */
+export const NOT_FOUND = 'confused';
+
+export type Page = Slug | typeof NOT_FOUND;
+
+/** The page a URL path points at: its last folder if that is a section, otherwise the 404 page. */
+export function pageFromPath(pathname: string): Page {
+  const last = pathname.split('/').filter((segment) => segment && segment !== 'index.html').pop();
+  return last && isSlug(last) ? last : NOT_FOUND;
 }
 
-/** Sections are sibling folders, so a relative link works under any base path. */
-export function hrefFor(slug: Slug): string {
-  return `../${slug}/`;
+/**
+ * Sections are sibling folders, so a relative link works under any base path.
+ * The 404 page is served at arbitrary addresses, so from there links start at the site root.
+ */
+export function hrefFor(slug: Slug, from: Page): string {
+  return from === NOT_FOUND ? `/${slug}/` : `../${slug}/`;
 }
