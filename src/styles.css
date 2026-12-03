@@ -9,6 +9,8 @@
   --line: #d8d2c8;
   --accent: #78ad39;
   --grain: .14;
+  /* Average colour of --bg with the grain on it. Keep in sync when --bg or --grain changes. */
+  --bg-edge: #f0ece6;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }
 
@@ -21,6 +23,7 @@
   --line: #42463d;
   --accent: #a1ce61;
   --grain: .105;
+  --bg-edge: #2a2c29;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,18 +36,36 @@
     --line: #42463d;
     --accent: #a1ce61;
     --grain: .105;
+    --bg-edge: #2a2c29;
   }
 }
 
 /* Scrolling past a page edge switches sections, so the browser's own overscroll effects stay off. */
 html { overscroll-behavior-y: none; }
 
+/*
+ * Browsers paint their own chrome (iOS Safari's top and bottom bars, overscroll areas)
+ * with the page's plain background colour, where the grain layer cannot reach. The grain
+ * shifts the average colour of the page, so the plain background is that average
+ * (--bg-edge), and the real base colour sits on a fixed layer underneath the grain.
+ */
+html { background: var(--bg-edge); }
+
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg-edge);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
   transition: background .3s, color .3s;
+}
+
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--bg);
+  transition: background .3s;
 }
 
 /* Paper grain. Its strength is set per theme: dark needs more to read the same. */
