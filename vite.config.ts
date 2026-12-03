@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         index: 'index.html',
         developer: 'developer/index.html',
+        building: 'building/index.html',
       },
     },
   },

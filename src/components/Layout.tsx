@@ -1,12 +1,26 @@
 import type { ReactNode } from 'react';
+import type { Slug } from '../routes';
 import { AddressHeading } from './AddressHeading';
+import { Navigation } from './Navigation';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
-export function Layout({ page, children }: { page: string; children: ReactNode }) {
+type LayoutProps = {
+  page: Slug;
+  onNavigate: (to: Slug) => void;
+  /** Gently reveal the content; off for the initial prerendered page. */
+  reveal: boolean;
+  children: ReactNode;
+};
+
+export function Layout({ page, onNavigate, reveal, children }: LayoutProps) {
   return (
     <div className="container">
       <AddressHeading page={page} />
-      <main>{children}</main>
+      <Navigation current={page} onNavigate={onNavigate} />
+      {/* Keyed by page so the reveal animation restarts on every navigation. */}
+      <main key={page} className={reveal ? 'reveal' : undefined}>
+        {children}
+      </main>
       <footer>
         <span>© {__BUILD_YEAR__}</span>
         <ThemeSwitcher />

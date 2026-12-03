@@ -33,6 +33,9 @@
   }
 }
 
+/* Scrolling past a page edge switches sections, so the browser's own overscroll effects stay off. */
+html { overscroll-behavior-y: none; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -63,6 +66,7 @@ body::before {
 }
 
 .address {
+  position: relative;
   display: flex;
   align-items: center;
   font: 400 clamp(22px, 6.1vw, 39px)/1.45 var(--mono);
@@ -83,25 +87,50 @@ body::before {
 }
 @keyframes blink { 50% { opacity: 0; } }
 
-main { flex: 1; padding: 52px 0 70px; }
+/* Temporary copies of the path word used by the route transition. */
+.address-ghost { position: absolute; white-space: nowrap; pointer-events: none; }
+.address-ghost-incoming { transform-origin: 0 50%; will-change: transform; }
+.address-ghost-incoming .page { position: static; display: block; }
+.address-ghost-upright { position: absolute; left: 0; top: 0; color: var(--ink); }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin-top: 12px;
+  font: 12px/1.8 var(--mono);
+}
+.nav a { padding: 3px 0; color: var(--muted); text-decoration: none; transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); }
+
+main { flex: 1; padding: 44px 0 70px; }
+main.reveal { animation: reveal .5s cubic-bezier(.22, .8, .26, 1) both; }
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
 p { margin: 0; }
 
 .intro { font-size: 23px; line-height: 1.6; letter-spacing: -.025em; font-weight: 400; }
 .description { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 350px; margin-top: 22px; }
 .stack { font: 12px/1.8 var(--mono); color: var(--muted); margin-top: 20px; }
 
-.github {
+.external {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   color: var(--ink);
   font: 13px var(--mono);
   text-decoration: none;
-  margin-top: 37px;
   transition: color .2s;
 }
-.github:hover { color: var(--secondary); text-decoration: underline; text-underline-offset: 4px; }
+.external:hover { color: var(--secondary); text-decoration: underline; text-underline-offset: 4px; }
 .arrow { color: var(--muted); }
+.github { margin-top: 37px; }
+
+.projects { list-style: none; margin: 0; padding: 0; }
+.project + .project { margin-top: 36px; padding-top: 36px; border-top: 1px solid var(--line); }
+.project-name { margin: 0; font-size: 19px; line-height: 1.6; letter-spacing: -.02em; font-weight: 400; }
+.project .description { margin-top: 12px; max-width: 400px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 30px; }
 
 footer {
   display: flex;
@@ -142,7 +171,7 @@ footer {
 
 @media (max-width: 480px) {
   .container { padding-top: 65px; min-height: max(530px, 85svh); }
-  main { padding-top: 42px; }
+  main { padding-top: 36px; }
 }
 @media (max-width: 340px) {
   .container { width: calc(100% - 36px); }
